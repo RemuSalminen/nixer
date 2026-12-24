@@ -36,9 +36,12 @@
               ./disk-config.nix
               (modulesPath + "/profiles/qemu-guest.nix")
             ];
-            boot.loader.grub = {
-              enable = true;
-              efiSupport = false;
+            boot.loader = {
+              grub = {
+                enable = true;
+                efiSupport = false;
+              };
+              timeout = 1;
             };
 
             nixpkgs.config.allowUnfree = true;
